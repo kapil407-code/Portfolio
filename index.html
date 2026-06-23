@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapil Goyal — Case Study Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:      #1A1A2E;
+  --navy-card: #22223B;
+  --navy-deep: #14142A;
+  --rule:      #2E2E48;
+  --gold:      #C4973A;
+  --gold-dim:  #9A7628;
+  --text:      #EAE6DC;
+  --text-mid:  #B8B4C8;
+  --text-dim:  #8B8AA0;
+  --text-faint:#5A5870;
+  --display:   'Cormorant Garant', Georgia, serif;
+  --body:      'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAVIGATION ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(26,26,46,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+}
+.nav-name {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── LAYOUT WRAPPER ── */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* ── POV — OPENING ── */
+.pov {
+  padding: 120px 0 80px;
+  border-bottom: 1px solid var(--rule);
+}
+.pov-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+.pov-argument {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 2rem;
+  max-width: 760px;
+}
+.pov-argument em {
+  font-style: italic;
+  color: var(--gold);
+}
+.pov-body {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  max-width: 620px;
+  line-height: 1.85;
+}
+.pov-meta {
+  margin-top: 3rem;
+  display: flex; gap: 3rem; flex-wrap: wrap;
+}
+.pov-meta-item {}
+.pov-meta-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.3rem;
+}
+.pov-meta-value {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+
+/* ── CASE STUDIES ── */
+.case {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.case-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  align-items: start;
+}
+
+.case-number {
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.case-title {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text);
+}
+.case-title span {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.case-meta { padding-top: 0.5rem; }
+.meta-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+  align-items: baseline;
+}
+.meta-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  min-width: 68px;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+.meta-value {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+
+/* The insight — signature element */
+.insight {
+  background: var(--navy-deep);
+  border-left: 3px solid var(--gold);
+  padding: 1.6rem 2rem;
+  margin: 2.5rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.insight-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+  font-weight: 500;
+}
+.insight-text {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* Section headers */
+.section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  margin-top: 2.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Body text */
+.body-text {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.85;
+  margin-bottom: 0.9rem;
+}
+
+/* Role callout */
+.role-note {
+  background: var(--navy-card);
+  border: 1px solid var(--rule);
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+}
+.role-note p {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+.role-note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Bullet list */
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+}
+.bullet-list li {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+  padding-left: 1.1rem;
+  position: relative;
+  margin-bottom: 0.55rem;
+}
+.bullet-list li::before {
+  content: '';
+  position: absolute; left: 0; top: 0.65em;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+}
+
+/* Advocate personas */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.persona-card {
+  background: var(--navy-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 0.85rem;
+}
+.persona-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+.persona-desc {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  line-height: 1.55;
+}
+
+/* Outcome cards */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+.outcome-card {
+  background: var(--navy-card);
+  padding: 1.4rem 1.25rem;
+}
+.outcome-number {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.outcome-number.gold { color: var(--gold); }
+.outcome-desc {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
+/* ── SMEI FRAMEWORK ── */
+.smei-section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.signal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+}
+.signal-table tr {
+  border-bottom: 1px solid var(--rule);
+}
+.signal-table tr:last-child { border-bottom: none; }
+.signal-table tr:last-child td { background: var(--navy-deep); }
+.signal-table td {
+  padding: 1rem 1.1rem;
+  vertical-align: top;
+}
+.signal-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  width: 90px;
+}
+.signal-table tr:last-child .signal-name { color: var(--gold); }
+.signal-weight {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  width: 70px;
+  line-height: 1;
+  padding-top: 0.1rem;
+}
+.signal-table tr:last-child .signal-weight { color: var(--gold); }
+.signal-desc {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  line-height: 1.65;
+}
+
+.formula-block {
+  background: var(--navy-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.5rem 2rem;
+  margin: 2rem 0 1rem;
+  text-align: center;
+}
+.formula-text {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+}
+.formula-note {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.6rem;
+  line-height: 1.65;
+}
+
+.score-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.score-band {
+  padding: 1rem;
+  text-align: center;
+}
+.score-band:nth-child(1) { background: #1f1420; }
+.score-band:nth-child(2) { background: #1f1a14; }
+.score-band:nth-child(3) { background: #1f1f14; }
+.score-band:nth-child(4) { background: #14201a; }
+.score-band:nth-child(5) { background: #1a1a14; }
+.score-range {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+.score-band:nth-child(1) .score-range { color: #c07070; }
+.score-band:nth-child(2) .score-range { color: #c09050; }
+.score-band:nth-child(3) .score-range { color: #c0c050; }
+.score-band:nth-child(4) .score-range { color: #60b870; }
+.score-band:nth-child(5) .score-range { color: var(--gold); }
+.score-label {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+.benchmark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.benchmark-card {
+  background: var(--navy-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+.benchmark-card.highlight {
+  border-color: var(--gold-dim);
+  background: var(--navy-deep);
+}
+.benchmark-brand {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.4rem;
+}
+.benchmark-card.highlight .benchmark-brand { color: var(--gold); }
+.benchmark-score {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.benchmark-card.highlight .benchmark-score { color: var(--gold); }
+.benchmark-level {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.level-below { background: #3a2010; color: #c09050; }
+.level-avg   { background: #2a2a10; color: #c0c050; }
+.level-strong{ background: #102a18; color: #60b870; }
+.benchmark-note {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+/* ── AWARDS ── */
+.awards-section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.award-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+.award-org {
+  background: var(--navy-deep);
+  padding: 1.25rem 1.4rem;
+  border-right: 1px solid var(--rule);
+}
+.award-org-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.award-year {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+.award-detail {
+  background: var(--navy-card);
+  padding: 1.25rem 1.5rem;
+}
+.award-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.award-desc {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.awards-note {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-style: italic;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+/* ── CONTACT ── */
+.contact-section {
+  padding: 72px 0 80px;
+}
+.contact-heading {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-line {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+}
+.contact-line a {
+  color: var(--gold);
+  text-decoration: none;
+}
+.contact-line a:hover { text-decoration: underline; }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .wrap { padding: 0 1.25rem; }
+  .case-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .persona-grid { grid-template-columns: 1fr 1fr; }
+  .outcomes { grid-template-columns: 1fr 1fr; }
+  .benchmark-grid { grid-template-columns: 1fr; }
+  .score-scale { grid-template-columns: 1fr 1fr; }
+  .award-row { grid-template-columns: 1fr; }
+  .award-org { border-right: none; border-bottom: 1px solid var(--rule); }
+  .pov-meta { gap: 1.5rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Kapil Goyal</span>
+  <ul class="nav-links">
+    <li><a href="#re">Royal Enfield</a></li>
+    <li><a href="#indusind">IndusInd</a></li>
+    <li><a href="#coke">Coca-Cola</a></li>
+    <li><a href="#honda">Honda</a></li>
+    <li><a href="#durex">Durex</a></li>
+    <li><a href="#smei">SMEI</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- POV -->
+<div class="wrap">
+  <section class="pov">
+    <p class="pov-label">Senior Brand &amp; Digital Marketing — Case Studies</p>
+    <h1 class="pov-argument">Most social media strategy in India is built around the brand's calendar, <em>not the audience's behaviour.</em></h1>
+    <p class="pov-body">A brand posting once a week with genuine intent consistently outperforms a brand posting daily with repurposed campaign assets. The difference is not frequency. It is whether the content was made for the person watching it or for the brand that commissioned it. I have spent eleven years trying to close that gap: measuring intent rather than reach, building real communities rather than follower counts, and treating social media as a business tool rather than a distribution channel.</p>
+    <div class="pov-meta">
+      <div class="pov-meta-item">
+        <div class="pov-meta-label">Experience</div>
+        <div class="pov-meta-value">11+ Years Agency</div>
+      </div>
+      <div class="pov-meta-item">
+        <div class="pov-meta-label">Agencies</div>
+        <div class="pov-meta-value">Interactive Avenues · Weber Shandwick India</div>
+      </div>
+      <div class="pov-meta-item">
+        <div class="pov-meta-label">Location</div>
+        <div class="pov-meta-value">Gurgaon, Delhi NCR</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CASE 01: ROYAL ENFIELD -->
+<div class="wrap" id="re">
+  <article class="case reveal">
+    <div class="case-header">
+      <div>
+        <p class="case-number">Case 01</p>
+        <h2 class="case-title">Royal Enfield<br><span>Advocacy Programme</span></h2>
+      </div>
+      <div class="case-meta">
+        <div class="meta-row"><span class="meta-label">Client</span><span class="meta-value">Royal Enfield</span></div>
+        <div class="meta-row"><span class="meta-label">Duration</span><span class="meta-value">2017 to 2024</span></div>
+        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Strategic Lead, Command Centre and Advocacy</span></div>
+        <div class="meta-row"><span class="meta-label">Agency</span><span class="meta-value">Interactive Avenues, IPG Mediabrands</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="insight-label">The Insight</p>
+      <p class="insight-text">An owner who genuinely rides and talks about it because they love it is more credible and more commercially effective than a paid influencer. The audience can tell the difference. The saves and shares tell the difference.</p>
+    </div>
+
+    <p class="section-label">The Problem</p>
+    <p class="body-text">Royal Enfield had something most brands spend years trying to manufacture: genuine owner passion. People were already creating content, going on rides, and recommending the brand without anyone asking them to. The problem was that this energy was scattered, unacknowledged, and commercially invisible. There was no infrastructure to find these people, develop them, or connect their activity to business outcomes.</p>
+
+    <p class="section-label">The Advocate Framework</p>
+    <p class="body-text">We mapped five distinct profiles across the Royal Enfield community. Each had different content behaviours, platform habits, motivations, and expectations from the brand. The framework determined what each group needed from us and what we could ask of them in return.</p>
+
+    <div class="persona-grid">
+      <div class="persona-card">
+        <p class="persona-name">Excited Newbie</p>
+        <p class="persona-desc">First bike, frequent posts, aspires to ride to the Himalayas someday</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">Social Addict</p>
+        <p class="persona-desc">Loves creating content, seeks social validation, aspires to grow an audience</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">Good Groupie</p>
+        <p class="persona-desc">Group rides, craves brand and peer acknowledgement, creates decent content</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">Alpha Rider</p>
+        <p class="persona-desc">Lives the brand lifestyle, serious content creator, garners community respect</p>
+      </div>
+      <div class="persona-card">
+        <p class="persona-name">Celebrity Rider</p>
+        <p class="persona-desc">Famous riders and customisers with strong followings who expect brand association</p>
+      </div>
+    </div>
+
+    <p class="section-label">What We Built</p>
+    <ul class="bullet-list">
+      <li>Created the Royal Enfield Tribe, a dedicated Instagram channel separate from the main brand handle, built exclusively for the community</li>
+      <li>Alpha Riders received early access to new motorcycles before media, brand-supported rides with fuel and accommodation, early event invitations, and help with motorcycle issues</li>
+      <li>Their content consistently outperformed paid influencer work on saves and shares because it came from genuine ownership experience</li>
+      <li>Events ran quarterly around themes advocates wanted: photography, video creation, safe riding, and helmet awareness, starting in metros and expanding to Tier 2 and Tier 3 cities</li>
+      <li>Monthly contests maintained engagement between events. Stories found within the community were surfaced and amplified: oldest RE restored, unusual long-distance rides, youngest woman rider on a major route</li>
+      <li>The RE Tribe app concept was developed and presented to the client: live route maps, roadside assistance, event notifications, merchandise, and creator registration. The client supported it and development work began</li>
+    </ul>
+
+    <p class="section-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome-card">
+        <div class="outcome-number">7 yrs</div>
+        <div class="outcome-desc">Programme institutionalised into Royal Enfield's annual marketing planning</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">Organic</div>
+        <div class="outcome-desc">Advocacy network generated motorcycle sales with no paid media on the advocacy layer</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">RE Tribe</div>
+        <div class="outcome-desc">Dedicated Instagram channel grew from zero into an active UGC community</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number gold">Zero</div>
+        <div class="outcome-desc">Paid media dependency throughout the seven-year programme</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- CASE 02: INDUSIND -->
+<div class="wrap" id="indusind">
+  <article class="case reveal">
+    <div class="case-header">
+      <div>
+        <p class="case-number">Case 02</p>
+        <h2 class="case-title">IndusInd Bank<br><span>War Room</span></h2>
+      </div>
+      <div class="case-meta">
+        <div class="meta-row"><span class="meta-label">Client</span><span class="meta-value">IndusInd Bank</span></div>
+        <div class="meta-row"><span class="meta-label">Period</span><span class="meta-value">October to November 2023, ICC Cricket World Cup</span></div>
+        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Lead Strategist, War Room and Real-Time Campaigns</span></div>
+        <div class="meta-row"><span class="meta-label">Agency</span><span class="meta-value">Interactive Avenues, IPG Mediabrands</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="insight-label">The Insight</p>
+      <p class="insight-text">Speed at scale is a systems problem, not a creative one. Most real-time content fails because the approval process is slow, not because the creative team is slow. The system had to be designed before the tournament started.</p>
+    </div>
+
+    <p class="section-label">The Problem</p>
+    <p class="body-text">Banking brands are structurally slow. The 2023 Cricket World Cup, which overlapped with Diwali, required content that was relevant within minutes of a match moment or it missed the window. Being a tournament sponsor gives you visibility. It does not give you the right to participate in the cultural conversation. That permission has to be earned through content that belongs in the moment.</p>
+    <p class="body-text">The Diwali and cricket overlap was not just a scheduling coincidence. It was a genuine cultural convergence that a brand could use honestly rather than simply sponsor around.</p>
+
+    <p class="section-label">What We Built</p>
+    <ul class="bullet-list">
+      <li>Established the real-time command centre before the tournament began: approval protocols, content templates, briefing formats, and sign-off authority all decided in advance</li>
+      <li>#WishForGreatness framed IndusInd Bank as a channel for the country's collective feeling about the team, using the Diwali overlap honestly rather than as a backdrop for product messaging</li>
+      <li>Co-branded content through Best Fours reels deployed via ICC and ESPNcricinfo, embedding the brand name inside high-performance moments rather than between them</li>
+      <li>Anthem Buddies activation gave fans the opportunity to walk onto the pitch with international players during the national anthem. Agency conceived, not client led</li>
+      <li>The campaign ran multiple simultaneous content ideas across the semi-final and final phase: a crowd-sourced cheer anthem in three languages, the Cheertakshari chain mechanic, and the Doosri Diwali reel series drawing a parallel between saving fireworks for Diwali and saving cheers for the World Cup final</li>
+      <li>Each activation was designed to invite participation rather than generate passive viewership</li>
+      <li>Influencer distribution formed roughly 60% of overall reach, with paid amplification supporting hero content</li>
+    </ul>
+
+    <p class="section-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome-card">
+        <div class="outcome-number">100M+</div>
+        <div class="outcome-desc">Impressions across the tournament period</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">25M+</div>
+        <div class="outcome-desc">Total views across all campaign content</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">5,000+</div>
+        <div class="outcome-desc">Contest entries through match-day activations</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number gold">Cultural</div>
+        <div class="outcome-desc">Brand moved from visible sponsor to participant in the national cricket conversation</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- CASE 03: COCA-COLA -->
+<div class="wrap" id="coke">
+  <article class="case reveal">
+    <div class="case-header">
+      <div>
+        <p class="case-number">Case 03</p>
+        <h2 class="case-title">Coca-Cola India<br><span>#BeThe12thMan</span></h2>
+      </div>
+      <div class="case-meta">
+        <div class="meta-row"><span class="meta-label">Client</span><span class="meta-value">Coca-Cola India</span></div>
+        <div class="meta-row"><span class="meta-label">Period</span><span class="meta-value">ICC Cricket World Cup 2019</span></div>
+        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Social Strategy and Influencer Lead</span></div>
+        <div class="meta-row"><span class="meta-label">Agency</span><span class="meta-value">Interactive Avenues, IPG Mediabrands</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="insight-label">The Insight</p>
+      <p class="insight-text">Indian cricket fans do not watch, they participate. The 12th Man framing gave them a defined role in the team's story rather than positioning them as an audience.</p>
+    </div>
+
+    <div class="role-note">
+      <p><strong>My role:</strong> This was a large integrated campaign built across multiple agencies. My contribution was the social strategy and influencer execution layer: influencer selection and briefing, the hashtag and UGC strategy, and real-time social amplification during matches.</p>
+    </div>
+
+    <p class="section-label">What We Did</p>
+    <ul class="bullet-list">
+      <li>Focused on finding creators whose audiences were genuinely invested in the tournament rather than broadly popular. Selection based on relevance and authentic cricket passion, not follower count</li>
+      <li>Hashtag strategy designed to travel into private conversations: WhatsApp groups, family chats, direct messages, not just public feeds</li>
+      <li>Interactive filters and Hotstar integrations during live matches created consistent touchpoints throughout the tournament</li>
+      <li>Retail layer through Coke2Home scratch codes connected to the social amplification so physical and digital reinforced each other</li>
+    </ul>
+
+    <p class="section-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome-card">
+        <div class="outcome-number">4Bn+</div>
+        <div class="outcome-desc">Impressions across online platforms</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">70M+</div>
+        <div class="outcome-desc">Users reached across the campaign arc</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">160K+</div>
+        <div class="outcome-desc">Social conversations sparked</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number gold">Earned</div>
+        <div class="outcome-desc">Content felt culturally earned rather than commercially placed</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- CASE 04: HONDA -->
+<div class="wrap" id="honda">
+  <article class="case reveal">
+    <div class="case-header">
+      <div>
+        <p class="case-number">Case 04</p>
+        <h2 class="case-title">Honda Cars India<br><span>Hyperlocal Strategy</span></h2>
+      </div>
+      <div class="case-meta">
+        <div class="meta-row"><span class="meta-label">Client</span><span class="meta-value">Honda Cars India</span></div>
+        <div class="meta-row"><span class="meta-label">Duration</span><span class="meta-value">Four-year account at Interactive Avenues</span></div>
+        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Senior Strategic Lead, Key Account</span></div>
+        <div class="meta-row"><span class="meta-label">Agency</span><span class="meta-value">Interactive Avenues, IPG Mediabrands</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="insight-label">The Insight</p>
+      <p class="insight-text">National campaigns build awareness. They do not sell cars in specific dealerships. The link between what someone sees on Instagram and what happens when they walk into a showroom has to be deliberate, not assumed.</p>
+    </div>
+
+    <p class="section-label">The Problem</p>
+    <p class="body-text">National automotive campaigns build awareness. They do not sell cars in specific dealerships in specific cities. Honda needed campaigns that translated national brand momentum into local commercial action: test drive bookings and showroom visits across multiple markets simultaneously.</p>
+
+    <p class="section-label">What We Did</p>
+    <ul class="bullet-list">
+      <li>Built hyperlocal campaign frameworks for Honda model launches operating on two levels: national positioning maintained brand standards while local content was calibrated to each market's audience and competitive context</li>
+      <li>Each city received separate briefs, separate content, and separate performance tracking rather than a single national cut deployed everywhere</li>
+      <li>Paid and organic social were built to connect to dealership CRM: campaign content drove top-of-funnel consideration, dealer-level amplification converted that into appointments</li>
+      <li>Managed the senior relationship with Honda's marketing leadership independently across four years, covering multiple model launches and seasonal cycles</li>
+    </ul>
+
+    <p class="section-label">MG Motor India</p>
+    <p class="body-text">On a related account across the same period, we ran long-distance drive content programmes across multiple nameplates designed to answer the specific questions potential buyers were asking in comment sections and forums. Rather than producing aspirational brand content, we built content around real ownership scenarios that addressed actual purchase barriers. Sentiment tracking showed measurable improvement in how audiences talked about the brand.</p>
+
+    <p class="section-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome-card">
+        <div class="outcome-number">4 yrs</div>
+        <div class="outcome-desc">Senior account relationship sustained and grown independently</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">Multi-city</div>
+        <div class="outcome-desc">Hyperlocal launch campaigns coordinated simultaneously across markets</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">Footfall</div>
+        <div class="outcome-desc">Dealership visits and test drives grew through campaign-to-dealer integration</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number gold">Sentiment</div>
+        <div class="outcome-desc">Measurable improvement in brand sentiment across MG Motor nameplates</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- CASE 05: DUREX -->
+<div class="wrap" id="durex">
+  <article class="case reveal">
+    <div class="case-header">
+      <div>
+        <p class="case-number">Case 05</p>
+        <h2 class="case-title">Durex India<br><span>RexBot</span></h2>
+      </div>
+      <div class="case-meta">
+        <div class="meta-row"><span class="meta-label">Client</span><span class="meta-value">Durex India</span></div>
+        <div class="meta-row"><span class="meta-label">Period</span><span class="meta-value">2019</span></div>
+        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Social Executive, Gamification and Interactive Technology</span></div>
+        <div class="meta-row"><span class="meta-label">Agency</span><span class="meta-value">Interactive Avenues, IPG Mediabrands</span></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <p class="insight-label">The Insight</p>
+      <p class="insight-text">India's cultural barriers around sexual health are not a media problem. Embarrassment is a distribution problem, not a content problem. Remove the social risk of engaging and the audience will engage.</p>
+    </div>
+
+    <p class="section-label">What We Built</p>
+    <ul class="bullet-list">
+      <li>RexBot: a private chatbot that discussed sexual wellness in a way that felt like a private conversation rather than a brand engagement</li>
+      <li>Tone was deliberately humorous but accurate. Clinical language would have killed engagement. Irresponsible content would have damaged the brand. The balance between those two was the design challenge</li>
+      <li>Avatar personalisation with male and female options gave users agency over the interaction</li>
+      <li>Platform covered mind, body, and relationship dimensions of wellness, moving the brand beyond product promotion into genuine education</li>
+      <li>Measured engagement depth: messages per session and daily active users rather than reach. For behaviour-change work, depth is the right metric</li>
+    </ul>
+
+    <p class="section-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome-card">
+        <div class="outcome-number">6M+</div>
+        <div class="outcome-desc">Message exchanges facilitated through the platform</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">100K+</div>
+        <div class="outcome-desc">Unique users engaged with RexBot</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">4,000+</div>
+        <div class="outcome-desc">Daily active users at peak, sustained engagement not a one-off spike</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number gold">Repositioned</div>
+        <div class="outcome-desc">Durex moved from product brand to trusted sexual health resource</div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- SMEI FRAMEWORK -->
+<div class="wrap" id="smei">
+  <section class="smei-section reveal">
+    <p class="case-number">Proprietary Framework</p>
+    <h2 class="case-title" style="margin-bottom: 1rem;">SMEI <span>Social Media Engagement Index</span></h2>
+    <p class="body-text" style="max-width: 640px;">A framework built to distinguish content that drives commercial intent from content that fills a feed. Reach and views tell you how many people saw something. SMEI tells you how many chose to act on it, and which actions signal purchase intent.</p>
+
+    <div class="insight">
+      <p class="insight-label">The Problem with Standard Metrics</p>
+      <p class="insight-text">A post with millions of views and zero comments is not performing. A post with modest views and a high save rate is reaching people actively considering a purchase. Standard platform dashboards cannot see that difference.</p>
+    </div>
+
+    <p class="section-label">Signal Weights</p>
+    <table class="signal-table">
+      <tr>
+        <td class="signal-name">Like</td>
+        <td class="signal-weight">1×</td>
+        <td class="signal-desc">Passive acknowledgement. Can be manufactured by paid promotion. Useful as a baseline noise filter only.</td>
+      </tr>
+      <tr>
+        <td class="signal-name">Comment</td>
+        <td class="signal-weight">3×</td>
+        <td class="signal-desc">Active emotional response. Harder to manufacture. Sentiment matters: purchase questions signal different intent from emotional reactions.</td>
+      </tr>
+      <tr>
+        <td class="signal-name">Share</td>
+        <td class="signal-weight">4×</td>
+        <td class="signal-desc">Advocacy signal. Content entering private WhatsApp groups and DMs carries high trust transfer.</td>
+      </tr>
+      <tr>
+        <td class="signal-name">Repost</td>
+        <td class="signal-weight">6×</td>
+        <td class="signal-desc">Stronger than a share. Putting a brand on your own public feed stakes personal credibility on the content.</td>
+      </tr>
+      <tr>
+        <td class="signal-name">Save</td>
+        <td class="signal-weight">8×</td>
+        <td class="signal-desc">Strongest signal. Organic purchase consideration intent that cannot be bought. In automotive it means bookmarking before a buying decision.</td>
+      </tr>
+    </table>
+
+    <div class="formula-block">
+      <p class="formula-text">(Likes×1 + Comments×3 + Shares×4 + Reposts×6 + Saves×8) ÷ Total Views × 1,000</p>
+      <p class="formula-note">Normalising against views removes paid amplification as a variable. A post with modest reach and high saves scores higher than a promoted post with millions of views and no saves.</p>
+    </div>
+
+    <p class="section-label">Score Scale</p>
+    <div class="score-scale">
+      <div class="score-band"><div class="score-range">0–10</div><div class="score-label">Low</div></div>
+      <div class="score-band"><div class="score-range">10–20</div><div class="score-label">Below average</div></div>
+      <div class="score-band"><div class="score-range">20–40</div><div class="score-label">Average</div></div>
+      <div class="score-band"><div class="score-range">40–60</div><div class="score-label">Strong</div></div>
+      <div class="score-band"><div class="score-range">60+</div><div class="score-label">Exceptional</div></div>
+    </div>
+
+    <p class="section-label">Applied: Indian Automotive Category, May 2026</p>
+    <div class="benchmark-grid">
+      <div class="benchmark-card">
+        <p class="benchmark-brand">Lowest posting frequency</p>
+        <p class="benchmark-score">21.8</p>
+        <span class="benchmark-level level-avg">Average</span>
+        <p class="benchmark-note">Zero paid amplification in May. Product content earns strong saves and shares organically. Highest organic efficiency per post of the three brands.</p>
+      </div>
+      <div class="benchmark-card">
+        <p class="benchmark-brand">Highest posting frequency</p>
+        <p class="benchmark-score">17.7</p>
+        <span class="benchmark-level level-below">Below average</span>
+        <p class="benchmark-note">Heavy paid amplification, high view counts, but near-zero comments and minimal saves on most posts. Generating visibility without generating consideration.</p>
+      </div>
+      <div class="benchmark-card highlight">
+        <p class="benchmark-brand">Multiple content series</p>
+        <p class="benchmark-score">50.6</p>
+        <span class="benchmark-level level-strong">Strong</span>
+        <p class="benchmark-note">Editorial variety, creator partnerships, genuine content depth. Best individual post scored 144.4, driven by a creator-led piece earning significant saves from people in the purchase consideration phase.</p>
+      </div>
+    </div>
+
+    <div class="insight" style="margin-top: 1.5rem;">
+      <p class="insight-label">The Finding</p>
+      <p class="insight-text">The gap between the highest and lowest scorers on saves, shares, and comments per post was not explained by budget or follower count. It was explained by what the content was built to do.</p>
+    </div>
+  </section>
+</div>
+
+<!-- AWARDS -->
+<div class="wrap" id="awards">
+  <section class="awards-section reveal">
+    <p class="case-number">Recognition</p>
+    <h2 class="case-title" style="margin-bottom: 1.5rem;">Industry <span>Awards</span></h2>
+    <p class="awards-note">Awards were won by the agency on accounts under my strategic leadership. I led the campaigns, built the frameworks, and managed the work that was recognised.</p>
+
+    <div class="award-row">
+      <div class="award-org"><div class="award-org-name">Exchange4Media</div><div class="award-year">2018</div></div>
+      <div class="award-detail"><div class="award-title">Use of Consumer Insights</div><div class="award-desc">#SheRidesRE — Royal Enfield women rider advocacy programme</div></div>
+    </div>
+    <div class="award-row">
+      <div class="award-org"><div class="award-org-name">Exchange4Media</div><div class="award-year">2019</div></div>
+      <div class="award-detail"><div class="award-title">Use of Analytics</div><div class="award-desc">Problem Solving Framework to Identify and Manage Crisis</div></div>
+    </div>
+    <div class="award-row">
+      <div class="award-org"><div class="award-org-name">WE Connect</div><div class="award-year">2022</div></div>
+      <div class="award-detail"><div class="award-title">Best Use of Social Listening and Analytics</div><div class="award-desc">Automotive Brands category, Honda Cars India</div></div>
+    </div>
+    <div class="award-row">
+      <div class="award-org"><div class="award-org-name">Kamekaze</div><div class="award-year">2018</div></div>
+      <div class="award-detail"><div class="award-title">Problem Solving Framework</div><div class="award-desc">Crisis identification and management framework</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <section class="contact-section reveal" id="contact">
+    <p class="pov-label" style="margin-bottom: 1rem;">Get in touch</p>
+    <h2 class="contact-heading">Open to senior brand, social<br>and agency leadership roles.</h2>
+    <div class="contact-details">
+      <p class="contact-line"><a href="mailto:kapil.407@gmail.com">kapil.407@gmail.com</a></p>
+      <p class="contact-line">+91 85888 63869</p>
+      <p class="contact-line"><a href="https://linkedin.com/in/kapil-goyal-158a617a" target="_blank">linkedin.com/in/kapil-goyal-158a617a</a></p>
+      <p class="contact-line" style="color: var(--text-faint); margin-top: 0.25rem; font-size: 0.82rem;">Gurgaon, Delhi NCR</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
